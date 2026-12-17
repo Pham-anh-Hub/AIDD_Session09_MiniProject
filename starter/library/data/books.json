@@ -1,0 +1,10 @@
+[
+  { "code": "S01", "name": "Lập trình JavaScript cơ bản", "author": "Nguyễn Văn Hùng", "copies": 2 },
+  { "code": "S02", "name": "Cấu trúc dữ liệu và giải thuật", "author": "Lê Minh Châu", "copies": 1 },
+  { "code": "S03", "name": "Mạng máy tính nhập môn", "author": "Trần Quốc Bảo", "copies": 3 },
+  { "code": "S04", "name": "Cơ sở dữ liệu", "author": "Phạm Thị Lan", "copies": 2 },
+  { "code": "S05", "name": "Kỹ năng thuyết trình", "author": "Đỗ Hoàng Yến", "copies": 1 },
+  { "code": "S06", "name": "Git cho người mới", "author": "Vũ Đức Anh", "copies": 2 },
+  { "code": "S07", "name": "Thiết kế giao diện web", "author": "Hoàng Mai Phương", "copies": 1 },
+  { "code": "S08", "name": "Toán rời rạc", "author": "Bùi Thanh Tâm", "copies": 2 }
+]

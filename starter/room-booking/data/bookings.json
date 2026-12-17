@@ -1,0 +1,11 @@
+[
+  { "code": "D001", "room": "R301", "date": "2026-12-17", "start": "09:00", "minutes": 60, "people": 3, "booked_by": "Khánh" },
+  { "code": "D002", "room": "R302", "date": "2026-12-18", "start": "08:30", "minutes": 90, "people": 6, "booked_by": "Thảo" },
+  { "code": "D003", "room": "R303", "date": "2026-12-18", "start": "14:00", "minutes": 120, "people": 10, "booked_by": "Quân" },
+  { "code": "D004", "room": "R301", "date": "2026-12-21", "start": "09:00", "minutes": 60, "people": 4, "booked_by": "Khánh" },
+  { "code": "D005", "room": "R302", "date": "2026-12-21", "start": "09:30", "minutes": 60, "people": 5, "booked_by": "Vy" },
+  { "code": "D006", "room": "R302", "date": "2026-12-21", "start": "13:00", "minutes": 30, "people": 2, "booked_by": "Thảo" },
+  { "code": "D007", "room": "R303", "date": "2026-12-22", "start": "10:00", "minutes": 90, "people": 12, "booked_by": "Quân" },
+  { "code": "D008", "room": "R301", "date": "2026-12-21", "start": "10:00", "minutes": 30, "people": 2, "booked_by": "Long" },
+  { "code": "D009", "room": "R302", "date": "2026-12-23", "start": "15:00", "minutes": 120, "people": 7, "booked_by": "Vy" }
+]

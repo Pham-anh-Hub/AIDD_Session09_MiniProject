@@ -1,0 +1,9 @@
+{
+  "name": "expenses",
+  "version": "1.0.0",
+  "description": "Sổ chi tiêu cá nhân theo tháng và danh mục",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

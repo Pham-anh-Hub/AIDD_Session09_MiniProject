@@ -1,0 +1,9 @@
+{
+  "name": "library",
+  "version": "1.0.0",
+  "description": "Quản lý mượn trả sách của thư viện câu lạc bộ đọc sách",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

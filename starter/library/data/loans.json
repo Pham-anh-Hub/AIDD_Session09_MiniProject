@@ -1,0 +1,11 @@
+[
+  { "code": "PM001", "book": "S01", "reader": "BD01", "borrow_date": "2026-11-20", "due_date": "2026-12-04", "return_date": "2026-12-02" },
+  { "code": "PM002", "book": "S02", "reader": "BD01", "borrow_date": "2026-12-08", "due_date": "2026-12-22", "return_date": null },
+  { "code": "PM003", "book": "S04", "reader": "BD04", "borrow_date": "2026-11-26", "due_date": "2026-12-10", "return_date": null },
+  { "code": "PM004", "book": "S03", "reader": "BD03", "borrow_date": "2026-12-10", "due_date": "2026-12-24", "return_date": null },
+  { "code": "PM005", "book": "S06", "reader": "BD03", "borrow_date": "2026-12-11", "due_date": "2026-12-25", "return_date": null },
+  { "code": "PM006", "book": "S08", "reader": "BD03", "borrow_date": "2026-12-15", "due_date": "2026-12-29", "return_date": null },
+  { "code": "PM007", "book": "S05", "reader": "BD02", "borrow_date": "2026-11-30", "due_date": "2026-12-14", "return_date": "2026-12-10" },
+  { "code": "PM008", "book": "S01", "reader": "BD05", "borrow_date": "2026-12-04", "due_date": "2026-12-18", "return_date": null },
+  { "code": "PM009", "book": "S07", "reader": "BD02", "borrow_date": "2026-12-01", "due_date": "2026-12-15", "return_date": null }
+]
