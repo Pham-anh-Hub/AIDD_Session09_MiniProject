@@ -4,7 +4,7 @@
 
 **Goal:** Build a Vietnamese personal expense tracker web app with monthly calendar dots, daily expense reports with edit history, weekly spending streak, monthly Over-budget alerts, and a 20-day-streak Piggy Bank with coin-drop animation.
 
-**Architecture:** React 19 + Vite frontend (`src/`, port `5190`, `/api` proxy) backed by a pure Node HTTP + `node:sqlite` server (`server/`, port `5191`) using `HttpOnly` cookie sessions persisted in SQLite. Main dashboard stays compact while each action (add/edit expense, edit history, Piggy Bank, profile) opens a dedicated modal workspace.
+**Architecture:** React 19 + Vite frontend (`starter/expenses/src/`, port `5190`, `/api` proxy) backed by a pure Node HTTP + `node:sqlite` server (`starter/expenses/server/`, port `5191`) using `HttpOnly` cookie sessions persisted in SQLite. All app files live inside `starter/expenses/`. Main dashboard stays compact while each action (add/edit expense, edit history, Piggy Bank, profile) opens a dedicated modal workspace.
 
 **Tech Stack:** React 19, Vite, Node.js `v24+` (`node:http`, `node:sqlite`, `node:crypto`, `node:test`), pure CSS with `:root` tokens.
 
@@ -32,9 +32,9 @@
 ### Task 1: Project Scaffolding & Local Date Helpers
 
 **Files:**
-- Create: `package.json`, `vite.config.js`, `index.html`, `.gitignore`
-- Create: `server/dates.js`
-- Test: `server/test/dates.test.js`
+- Create: `starter/expenses/package.json`, `starter/expenses/vite.config.js`, `starter/expenses/index.html`, `starter/expenses/.gitignore`
+- Create: `starter/expenses/server/dates.js`
+- Test: `starter/expenses/server/test/dates.test.js`
 
 **Interfaces:**
 - Produces (`server/dates.js`):
@@ -91,23 +91,23 @@ test('validators and addDays', () => {
 
 - [ ] **Step 3: Run test to verify it fails**
 
-Run: `node --test server/test/dates.test.js`
+Run: `node --test starter/expenses/server/test/dates.test.js`
 Expected: FAIL with `ERR_MODULE_NOT_FOUND` for `../dates.js`.
 
-- [ ] **Step 4: Implement `server/dates.js`**
+- [ ] **Step 4: Implement `starter/expenses/server/dates.js`**
 
 Implement all 7 exported functions using `Date(year, month - 1, day)` local arithmetic and `padStart(2, '0')`.
 
 - [ ] **Step 5: Run test to verify it passes and install Vite/React dependencies**
 
-Run: `npm install && node --test server/test/dates.test.js`
+Run: `cd starter/expenses; npm install; node --test server/test/dates.test.js`
 Expected: PASS (4/4 tests).
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add package.json package-lock.json vite.config.js index.html .gitignore server/dates.js server/test/dates.test.js
-git commit -m "chore: scaffold React 19 + Vite project and local date helpers"
+git add starter/expenses/package.json starter/expenses/package-lock.json starter/expenses/vite.config.js starter/expenses/index.html starter/expenses/.gitignore starter/expenses/server/dates.js starter/expenses/server/test/dates.test.js
+git commit -m "chore: scaffold React 19 + Vite project and local date helpers in starter/expenses"
 ```
 
 ---
@@ -115,8 +115,8 @@ git commit -m "chore: scaffold React 19 + Vite project and local date helpers"
 ### Task 2: SQLite Schema, Auth & `HttpOnly` Cookie Sessions
 
 **Files:**
-- Create: `server/db.js`, `server/auth.js`
-- Test: `server/test/db-auth.test.js`
+- Create: `starter/expenses/server/db.js`, `starter/expenses/server/auth.js`
+- Test: `starter/expenses/server/test/db-auth.test.js`
 
 **Interfaces:**
 - Produces (`server/db.js`):
@@ -141,7 +141,7 @@ Test:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `node --test server/test/db-auth.test.js`
+Run: `node --test starter/expenses/server/test/db-auth.test.js`
 Expected: FAIL (`ERR_MODULE_NOT_FOUND`).
 
 - [ ] **Step 3: Implement `server/db.js` and `server/auth.js`**
@@ -150,13 +150,13 @@ Create the 6 tables (`users`, `sessions`, `profile`, `transactions`, `histories`
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `node --test server/test/db-auth.test.js`
+Run: `node --test starter/expenses/server/test/db-auth.test.js`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add server/db.js server/auth.js server/test/db-auth.test.js
+git add starter/expenses/server/db.js starter/expenses/server/auth.js starter/expenses/server/test/db-auth.test.js
 git commit -m "feat: add SQLite schema, scrypt auth, and persistent cookie sessions"
 ```
 
@@ -165,8 +165,8 @@ git commit -m "feat: add SQLite schema, scrypt auth, and persistent cookie sessi
 ### Task 3: Transactions, Calendar, Weekly Streak & `histories` Snapshot
 
 **Files:**
-- Create: `server/routes/transactions.js`
-- Test: `server/test/transactions.test.js`
+- Create: `starter/expenses/server/routes/transactions.js`
+- Test: `starter/expenses/server/test/transactions.test.js`
 
 **Interfaces:**
 - Consumes: `server/db.js` (`HttpError`), `server/dates.js` (`isValidDateStr`, `isValidMonthStr`, `getMonthRange`, `getWeekDates`)
@@ -189,7 +189,7 @@ Test:
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `node --test server/test/transactions.test.js`
+Run: `node --test starter/expenses/server/test/transactions.test.js`
 Expected: FAIL (`ERR_MODULE_NOT_FOUND`).
 
 - [ ] **Step 3: Implement `server/routes/transactions.js`**
@@ -198,13 +198,13 @@ Use prepared statements (`?`) filtered by `user_id` on every query. Wrap `update
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `node --test server/test/transactions.test.js`
+Run: `node --test starter/expenses/server/test/transactions.test.js`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add server/routes/transactions.js server/test/transactions.test.js
+git add starter/expenses/server/routes/transactions.js starter/expenses/server/test/transactions.test.js
 git commit -m "feat: add transactions, calendar, weekly streak, and atomic histories"
 ```
 
@@ -213,8 +213,8 @@ git commit -m "feat: add transactions, calendar, weekly streak, and atomic histo
 ### Task 4: Piggy Bank (`piggy_entries`) & HTTP Server Router
 
 **Files:**
-- Create: `server/routes/piggy.js`, `server/index.js`
-- Test: `server/test/piggy-http.test.js`
+- Create: `starter/expenses/server/routes/piggy.js`, `starter/expenses/server/index.js`
+- Test: `starter/expenses/server/test/piggy-http.test.js`
 
 **Interfaces:**
 - Consumes: `server/db.js`, `server/auth.js`, `server/dates.js`, `server/routes/transactions.js`
@@ -236,7 +236,7 @@ Test over real HTTP (`createAppServer` on port `0`):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `node --test server/test/piggy-http.test.js`
+Run: `node --test starter/expenses/server/test/piggy-http.test.js`
 Expected: FAIL (`ERR_MODULE_NOT_FOUND`).
 
 - [ ] **Step 3: Implement `server/routes/piggy.js` and `server/index.js`**
@@ -245,13 +245,13 @@ Implement streak calculation by summing `deposit` amounts per `entry_date` in SQ
 
 - [ ] **Step 4: Run all backend tests**
 
-Run: `npm test`
+Run: `cd starter/expenses; npm test`
 Expected: PASS (all test files pass).
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add server/routes/piggy.js server/index.js server/test/piggy-http.test.js
+git add starter/expenses/server/routes/piggy.js starter/expenses/server/index.js starter/expenses/server/test/piggy-http.test.js
 git commit -m "feat: add Piggy Bank 20-day streak API and Node HTTP server"
 ```
 
@@ -260,7 +260,7 @@ git commit -m "feat: add Piggy Bank 20-day streak API and Node HTTP server"
 ### Task 5: Frontend Foundation, CSS Tokens, API Client & Auth Screen
 
 **Files:**
-- Create: `src/index.css`, `src/utils/format.js`, `src/api/client.js`, `src/components/AuthScreen.jsx`, `src/main.jsx`
+- Create: `starter/expenses/src/index.css`, `starter/expenses/src/utils/format.js`, `starter/expenses/src/api/client.js`, `starter/expenses/src/components/AuthScreen.jsx`, `starter/expenses/src/main.jsx`
 
 **Interfaces:**
 - Produces (`src/utils/format.js`): `formatVnd(amount)`, `formatDateVi(isoDate)`, `todayLocalIso()`, `monthLocalIso()`, `shiftMonth(monthStr, delta)`
@@ -277,13 +277,13 @@ Ensure `todayLocalIso()` uses `getFullYear()`, `getMonth() + 1`, `getDate()` wit
 
 - [ ] **Step 3: Verify Vite build compiles cleanly**
 
-Run: `npm run build`
+Run: `cd starter/expenses; npm run build`
 Expected: `dist/` built with 0 errors.
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add src/index.css src/utils/format.js src/api/client.js src/components/AuthScreen.jsx src/main.jsx
+git add starter/expenses/src/index.css starter/expenses/src/utils/format.js starter/expenses/src/api/client.js starter/expenses/src/components/AuthScreen.jsx starter/expenses/src/main.jsx
 git commit -m "feat: add frontend CSS tokens, local formatters, API client, and auth screen"
 ```
 
@@ -292,7 +292,7 @@ git commit -m "feat: add frontend CSS tokens, local formatters, API client, and 
 ### Task 6: Main Dashboard Components
 
 **Files:**
-- Create: `src/components/BudgetHeader.jsx`, `src/components/MonthlyCalendar.jsx`, `src/components/DailyReport.jsx`, `src/components/WeeklyStreak.jsx`, `src/components/PiggyCard.jsx`
+- Create: `starter/expenses/src/components/BudgetHeader.jsx`, `starter/expenses/src/components/MonthlyCalendar.jsx`, `starter/expenses/src/components/DailyReport.jsx`, `starter/expenses/src/components/WeeklyStreak.jsx`, `starter/expenses/src/components/PiggyCard.jsx`
 
 **Interfaces:**
 - `BudgetHeader({ profile, monthlyTotal, onAddExpense, onOpenPiggy, onOpenProfile, onLogout })`: handles `default_income === 0` safely (no `NaN%`), shows yellow warning at `>= 80%`, red **Over** badge at `>= 100%`.
@@ -307,13 +307,13 @@ Keep components focused and under ~120 lines each.
 
 - [ ] **Step 2: Verify build passes**
 
-Run: `npm run build`
+Run: `cd starter/expenses; npm run build`
 Expected: PASS with 0 errors.
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add src/components/BudgetHeader.jsx src/components/MonthlyCalendar.jsx src/components/DailyReport.jsx src/components/WeeklyStreak.jsx src/components/PiggyCard.jsx
+git add starter/expenses/src/components/BudgetHeader.jsx starter/expenses/src/components/MonthlyCalendar.jsx starter/expenses/src/components/DailyReport.jsx starter/expenses/src/components/WeeklyStreak.jsx starter/expenses/src/components/PiggyCard.jsx
 git commit -m "feat: add main dashboard components (budget, calendar, daily report, streak, piggy card)"
 ```
 
@@ -322,7 +322,7 @@ git commit -m "feat: add main dashboard components (budget, calendar, daily repo
 ### Task 7: Dedicated Action Modals, App Wiring & End-to-End Verification
 
 **Files:**
-- Create: `src/components/modals/ExpenseModal.jsx`, `src/components/modals/HistoryModal.jsx`, `src/components/modals/PiggyModal.jsx`, `src/components/modals/ProfileModal.jsx`, `src/App.jsx`
+- Create: `starter/expenses/src/components/modals/ExpenseModal.jsx`, `starter/expenses/src/components/modals/HistoryModal.jsx`, `starter/expenses/src/components/modals/PiggyModal.jsx`, `starter/expenses/src/components/modals/ProfileModal.jsx`, `starter/expenses/src/App.jsx`
 
 **Interfaces:**
 - `ExpenseModal({ isOpen, initialItem, defaultDate, onClose, onSaved })`: add (`POST /api/transactions`) or edit (`PATCH /api/transactions/:id`) with `category`, `amount`, `method` (`Tiền mặt` / `Chuyển khoản`), `note`, `tx_datetime`.
@@ -335,7 +335,7 @@ git commit -m "feat: add main dashboard components (budget, calendar, daily repo
 
 - [ ] **Step 2: Run full backend test suite and production build**
 
-Run: `npm test && npm run build`
+Run: `cd starter/expenses; npm test; if ($?) { npm run build }`
 Expected: All backend tests PASS and `vite build` succeeds.
 
 - [ ] **Step 3: Verify live servers & Vite `/api` proxy**
@@ -345,6 +345,6 @@ Start `npm run server` (port `5191`) and `npm run dev` (port `5190`), verify `GE
 - [ ] **Step 4: Commit**
 
 ```bash
-git add src/components/modals/ src/App.jsx
+git add starter/expenses/src/components/modals/ starter/expenses/src/App.jsx
 git commit -m "feat: add dedicated action modals and wire full expense & piggy bank app"
 ```
