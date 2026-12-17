@@ -1,9 +1,0 @@
-{
-  "name": "room-booking",
-  "version": "1.0.0",
-  "description": "Đặt lịch phòng họp tầng 3",
-  "private": true,
-  "scripts": {
-    "test": "node --test"
-  }
-}

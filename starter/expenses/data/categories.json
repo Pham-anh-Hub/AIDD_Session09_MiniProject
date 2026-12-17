@@ -1,7 +1,0 @@
-[
-  { "code": "an-uong", "name": "Ăn uống", "limit": 1500000 },
-  { "code": "di-lai", "name": "Đi lại", "limit": 300000 },
-  { "code": "hoc-tap", "name": "Học tập", "limit": 500000 },
-  { "code": "giai-tri", "name": "Giải trí", "limit": 400000 },
-  { "code": "khac", "name": "Khác", "limit": 200000 }
-]
